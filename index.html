@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sendero: cuadernos, planificadores y journals hechos a mano para organizar tus días, registrar lo que vivís y darle lugar a tus ideas.">
     <title>Sendero</title>
     <link rel="stylesheet" href="./css/style.css">
     <script src="./js/script.js" defer></script>
@@ -29,7 +29,7 @@
                 <li><a href="./pages/que-es-sendero.html">Qué es Sendero</a></li>
                 <li><a href="#review">Reseñas</a></li>
                 <li><a href="#contact">Contacto</a></li>
-                <li><a href="./pages/carrito.html" aria-label="Ver carrito">🛒 <span id="contador-carrito">0</span></a></li>
+                <li><a href="./pages/carrito.html">🛒 <span id="contador-carrito">0</span></a></li>
             </ul>
         </nav>
 
@@ -43,75 +43,77 @@
                 <p>Cuadernos, planificadores y journals hechos a mano para acompañarte en tu propio camino.</p>
             </div>
         </section>
-    </main>    
+       
     
-    <div id="product" class="container-product">
+        <div id="product" class="container-product">
 
-        <h2>Planners eternos</h2>
-        <h3 class="description">
-            Elegí cuánta estructura querés: desde el día planificado hora por hora hasta la hoja en blanco.
-        </h3>
+            <h2>Planners eternos</h2>
+            <h3 class="description">
+                Elegí cuánta estructura querés: desde el día planificado hora por hora hasta la hoja en blanco.
+            </h3>
 
-        <section id="product-list" class="product-container">
+            <section id="product-list" class="product-container">
+                
+            </section>
             
-        </section>
-        
-    </div>
-
-    <section id="review" class="container-review">
-        <h2>Opiniones de usuarios</h2>
-
-        <div class="review-grid">
-            <article class="review-card">
-                
-                <p>Mejoré mi productividad y aprovechamiento del tiempo libre de manera increíble! Muchas gracias Sendero!</p>
-                
-                <span>Juan Sendero</span>
-
-            </article>
-            <article class="review-card">
-
-                <p>Se nota la dedicación que tiene tanto el planner en sí como cada pequeño detalle, todo hecho a mano. Una hermosura.</p>
-                
-                <span>Carlos Sendero</span>
-
-            </article>
-            <article class="review-card">
-
-                <p>Pasé los últimos 8 años buscando la agenda perfecta. La búsqueda finalizó. Sendero es la agenda DEFINITIVA.</p>
-                
-                <span>Juan Carlos Sendero</span>
-
-            </article>
         </div>
-    </section>    
-        
-    <section id="contact" class="container-contact">
 
-        <form action="https://formspree.io/f/mljgbwgl" method="POST">
-            <fieldset class="contact-field">
-                <legend class="contact-legend"><h2>Dejanos tu mensaje</h2></legend>
-                <p>¿Dudas, pedidos especiales o ganas de charlar sobre planners? </p>
-                <p> Escribinos, respondemos todo.</p>
-                <div>
-                    <label for="name">Nombre</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-                <div>
-                    <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                <div>
-                    <label for="message">Mensaje</label>
-                    <textarea name="message" id="message" rows="4" cols="30" required></textarea>
-                </div>
-                
-                <button type="submit">Enviar</button>
-            </fieldset>
-        </form>
+        <section id="review" class="container-review">
+            <h2>Opiniones de usuarios</h2>
+
+            <div class="review-grid">
+                <article class="review-card">
+                    
+                    <p>Mejoré mi productividad y aprovechamiento del tiempo libre de manera increíble! Muchas gracias Sendero!</p>
+                    
+                    <span>Juan Sendero</span>
+
+                </article>
+                <article class="review-card">
+
+                    <p>Se nota la dedicación que tiene tanto el planner en sí como cada pequeño detalle, todo hecho a mano. Una hermosura.</p>
+                    
+                    <span>Carlos Sendero</span>
+
+                </article>
+                <article class="review-card">
+
+                    <p>Pasé los últimos 8 años buscando la agenda perfecta. La búsqueda finalizó. Sendero es la agenda DEFINITIVA.</p>
+                    
+                    <span>Juan Carlos Sendero</span>
+
+                </article>
+            </div>
+        </section>    
+            
+        <section id="contact" class="container-contact">
+
+            <form id="contact-form" action="https://formspree.io/f/mljgbwgl" method="POST" novalidate>
+                <fieldset class="contact-field">
+                    <legend class="contact-legend"><h2>Dejanos tu mensaje</h2></legend>
+                    <p>¿Dudas, pedidos especiales o ganas de charlar sobre planners? </p>
+                    <p> Escribinos, respondemos todo.</p>
+                    <div>
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div>
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div>
+                        <label for="message">Mensaje</label>
+                        <textarea name="message" id="message" rows="4" cols="30" required></textarea>
+                    </div>
+                    <p id="form-message" class="form-message"></p>
+                    <button type="submit">Enviar</button>
+                </fieldset>
+            </form>
 
 
-    </section>
+        </section>
+
+    </main> 
 
     <footer>
         <p>&copy; 2026 Sendero. Todos los derechos reservados.</p>

@@ -14,7 +14,7 @@ function guardarCarrito(carrito) {
 // ===== CONTADOR DEL 🛒 =====
 function actualizarContador() {
   const contador = document.getElementById('contador-carrito');
-  if (!contador) return;           // si en esta página no hay contador, no hace nada
+  if (!contador) return;
 
   let total = 0;
   for (const item of obtenerCarrito()) {
@@ -29,10 +29,10 @@ function agregarAlCarrito(id) {
   const enCarrito = carrito.find(item => item.id === id);
 
   if (enCarrito) {
-    enCarrito.cantidad++;                         // ya estaba: suma uno
+    enCarrito.cantidad++;
   } else {
     const producto = catalogo.find(p => p.id === id);
-    carrito.push({ ...producto, cantidad: 1 });   // nuevo: lo agrega con cantidad 1
+    carrito.push({ ...producto, cantidad: 1 });
   }
   guardarCarrito(carrito);
 }
@@ -40,9 +40,14 @@ function agregarAlCarrito(id) {
 // ===== PÁGINA DE PRODUCTOS =====
 const listaProductos = document.getElementById('product-list');
 
-if (listaProductos) {   // solo corre si estamos en la página que tiene productos
+if (listaProductos) {
   fetch('./productos.json')
-    .then(respuesta => respuesta.json())
+    .then(respuesta => {              
+      if (!respuesta.ok) {
+        throw new Error(`Error HTTP: ${respuesta.status}`);
+      }
+      return respuesta.json();
+    })
     .then(productos => {
       catalogo = productos;
       mostrarProductos(productos);
@@ -52,14 +57,10 @@ if (listaProductos) {   // solo corre si estamos en la página que tiene product
       listaProductos.innerHTML = '<p>No se pudieron cargar los productos.</p>';
     });
 
-  // Un solo "oído" para todos los botones de la lista
   listaProductos.addEventListener('click', evento => {
-    if (evento.target.classList.contains('product-button')) {
-      const boton = evento.target;
-      agregarAlCarrito(Number(boton.dataset.id));
-
-      boton.textContent = '¡Agregado! ✓';
-      setTimeout(() => { boton.textContent = 'Agregar al carrito'; }, 1000);
+    if (evento.target.className === 'product-button') {       
+      const id = Number(evento.target.getAttribute('data-id')); 
+      agregarAlCarrito(id);
     }
   });
 }
@@ -67,14 +68,14 @@ if (listaProductos) {   // solo corre si estamos en la página que tiene product
 function mostrarProductos(productos) {
   for (const producto of productos) {
     const card = document.createElement('article');
-    card.classList.add('product-card');
+    card.className = 'product-card';  
 
     card.innerHTML = `
       <img src="${producto.imagen}" alt="${producto.titulo}" loading="lazy" class="product-img">
       <div class="product-content">
         <span class="product-category">${producto.categoria}</span>
         <h4 class="product-title">${producto.titulo}</h4>
-        <p class="product-price">$${producto.precio.toLocaleString('es-AR')}</p>
+        <p class="product-price">$${producto.precio}</p>
         <button type="button" class="product-button" data-id="${producto.id}">Agregar al carrito</button>
       </div>
     `;
@@ -85,17 +86,16 @@ function mostrarProductos(productos) {
 // ===== PÁGINA DEL CARRITO =====
 const contenedorCarrito = document.getElementById('cart-items');
 
-if (contenedorCarrito) {   // solo corre en carrito.html
+if (contenedorCarrito) {
   mostrarCarrito();
 
-  // Delegación: un solo oído para todos los botones de la tabla
   contenedorCarrito.addEventListener('click', evento => {
     const boton = evento.target;
-    const id = Number(boton.dataset.id);
+    const id = Number(boton.getAttribute('data-id'));   
 
-    if (boton.classList.contains('btn-sumar'))    cambiarCantidad(id, 1);
-    if (boton.classList.contains('btn-restar'))   cambiarCantidad(id, -1);
-    if (boton.classList.contains('btn-eliminar')) eliminarDelCarrito(id);
+    if (boton.className === 'btn-sumar')    cambiarCantidad(id, 1);   
+    if (boton.className === 'btn-restar')   cambiarCantidad(id, -1);  
+    if (boton.className === 'btn-eliminar') eliminarDelCarrito(id);   
   });
 
   document.getElementById('checkout-button').addEventListener('click', finalizarCompra);
@@ -123,13 +123,13 @@ function mostrarCarrito() {
     filas += `
       <tr>
         <td>${item.titulo}</td>
-        <td>$${item.precio.toLocaleString('es-AR')}</td>
+        <td>$${item.precio}</td>
         <td>
-          <button type="button" class="btn-restar" data-id="${item.id}" aria-label="Restar uno">−</button>
+          <button type="button" class="btn-restar" data-id="${item.id}">−</button>
           ${item.cantidad}
-          <button type="button" class="btn-sumar" data-id="${item.id}" aria-label="Sumar uno">+</button>
+          <button type="button" class="btn-sumar" data-id="${item.id}">+</button>
         </td>
-        <td>$${subtotal.toLocaleString('es-AR')}</td>
+        <td>$${subtotal}</td>
         <td><button type="button" class="btn-eliminar" data-id="${item.id}">Eliminar</button></td>
       </tr>
     `;
@@ -143,7 +143,7 @@ function mostrarCarrito() {
       <tbody>${filas}</tbody>
     </table>
   `;
-  totalTexto.textContent = `Total: $${total.toLocaleString('es-AR')}`;
+  totalTexto.textContent = `Total: $${total}`;
   botonComprar.hidden = false;
 }
 
@@ -152,7 +152,7 @@ function cambiarCantidad(id, cambio) {
   const item = carrito.find(p => p.id === id);
   item.cantidad += cambio;
 
-  if (item.cantidad <= 0) {        // si llega a 0, se elimina
+  if (item.cantidad <= 0) {
     eliminarDelCarrito(id);
     return;
   }
@@ -160,9 +160,16 @@ function cambiarCantidad(id, cambio) {
   mostrarCarrito();
 }
 
-function eliminarDelCarrito(id) {
-  const carrito = obtenerCarrito().filter(item => item.id !== id);
-  guardarCarrito(carrito);
+function eliminarDelCarrito(id) {                                
+  const carrito = obtenerCarrito();
+  const nuevoCarrito = [];
+
+  for (const item of carrito) {
+    if (item.id !== id) {
+      nuevoCarrito.push(item);   // copia todos menos el que se elimina
+    }
+  }
+  guardarCarrito(nuevoCarrito);
   mostrarCarrito();
 }
 
@@ -175,12 +182,80 @@ function finalizarCompra() {
     unidades += item.cantidad;
   }
 
-  const confirmado = confirm(`¿Confirmás la compra de ${unidades} producto(s) por $${total.toLocaleString('es-AR')}?`);
+  const confirmado = confirm(`¿Confirmás la compra de ${unidades} producto(s) por $${total}?`);
   if (!confirmado) return;
 
   localStorage.removeItem('carrito');
   mostrarCarrito();
   contenedorCarrito.innerHTML = '<p>¡Gracias por tu compra! Te vamos a contactar para coordinar el envío.</p>';
+}
+
+// ===== FORMULARIO DE CONTACTO =====
+const formulario = document.getElementById('contact-form');
+
+if (formulario) {
+  formulario.addEventListener('submit', evento => {
+    evento.preventDefault();   // frena el envío automático: lo hacemos nosotros
+
+    const campoNombre  = document.getElementById('name');
+    const campoEmail   = document.getElementById('email');
+    const campoMensaje = document.getElementById('message');
+    const aviso        = document.getElementById('form-message');
+
+    const nombre  = campoNombre.value;
+    const email   = campoEmail.value;
+    const mensaje = campoMensaje.value;
+
+    // 1. VALIDAR
+    let error = '';
+    if (nombre === '' || email === '' || mensaje === '') {
+      error = 'Completá todos los campos.';
+    } else if (!email.includes('@') || !email.includes('.')) {
+      error = 'El e-mail no tiene un formato válido.';
+    }
+
+    if (error !== '') {
+      aviso.className = 'form-message error';
+      aviso.textContent = error;
+      return;   // hay error: cortamos acá, no se envía nada
+    }
+
+    // 2. ENVIAR a Formspree con fetch
+    aviso.className = 'form-message';
+    aviso.textContent = 'Enviando...';
+
+    fetch(formulario.action, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ name: nombre, email: email, message: mensaje })
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Error HTTP: ${response.status}`);
+        }
+        // 3. TODO BIEN: mensaje de Sendero y campos vacíos
+        sessionStorage.setItem('nombreContacto', nombre);   // guarda el nombre para la otra página
+        location.href = './pages/gracias.html';            // nos lleva a la página de gracias
+      })
+      .catch(error => {
+        console.error('Error al enviar el formulario:', error);
+        aviso.className = 'form-message error';
+        aviso.textContent = 'No se pudo enviar el mensaje. Probá de nuevo en un rato.';
+      });
+  });
+}
+
+// ===== PÁGINA DE GRACIAS =====
+const nombreGracias = document.getElementById('thanks-name');
+
+if (nombreGracias) {   // solo corre en gracias.html
+  const nombre = sessionStorage.getItem('nombreContacto');
+  if (nombre) {
+    nombreGracias.textContent = ', ' + nombre;
+  }
 }
 
 // Al cargar cualquier página, mostrar cuántos hay en el carrito
