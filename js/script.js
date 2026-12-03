@@ -236,7 +236,7 @@ if (formulario) {
         if (!response.ok) {
           throw new Error(`Error HTTP: ${response.status}`);
         }
-        // 3. TODO BIEN: mensaje de Sendero y campos vacíos
+        // 3. TODO BIEN: vamos a la página de gracias
         sessionStorage.setItem('nombreContacto', nombre);   // guarda el nombre para la otra página
         location.href = './pages/gracias.html';            // nos lleva a la página de gracias
       })
