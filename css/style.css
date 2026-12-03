@@ -295,17 +295,6 @@ footer{
     }
 }
 
-@media screen and (max-width: 800px) {
-    header {
-        flex-direction: column;
-
-        ul {
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-    }
-}
-
 
 .cart-container {
     padding: 2rem 1rem;
@@ -372,4 +361,92 @@ footer{
     font-size: 1.75rem;
     text-align: center;
     margin-top: 2rem;
+}
+
+/* ===== CELULARES Y PANTALLAS CHICAS ===== */
+@media screen and (max-width: 800px) {
+
+    /* Header: más compacto y sin seguir al scroll */
+    header {
+        flex-direction: column;
+        position: static;
+        border-radius: 25px;
+        padding: 0.5rem;
+
+        .Logo {
+            width: 140px;
+            margin-left: 0;
+        }
+
+        .menu {
+            margin: 0.5rem;
+
+            .menu-principal {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.75rem;
+                margin-right: 0;
+
+                li a {
+                    display: inline-block;
+                    padding: 0.3rem 0.9rem;
+                }
+            }
+        }
+    }
+
+    /* Hero: el texto ocupa todo el ancho, sobre un fondo claro para que se lea */
+    .container-main {
+        margin: 1rem;
+        min-height: 250px;
+        padding: 2rem 1rem;
+
+        .description {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 15px;
+            background-color: rgba(229, 219, 210, 0.85);
+
+            p {
+                letter-spacing: normal;
+            }
+        }
+    }
+
+    /* Reseñas: una por fila */
+    .container-review .review-grid {
+        margin: 1rem;
+        grid-template-columns: 1fr;
+    }
+
+    /* Contacto: cada etiqueta arriba de su campo, campos anchos */
+    .container-contact {
+        .contact-field div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input,
+        textarea {
+            width: 90%;
+            max-width: 400px;
+        }
+    }
+
+    /* Carrito: tabla más compacta */
+    .cart-table {
+        font-size: 0.85rem;
+    }
+
+    .cart-table th,
+    .cart-table td {
+        padding: 0.4rem 0.3rem;
+    }
+
+    /* Qué es Sendero: menos margen a los costados */
+    .que-es-sendero {
+        margin: 1rem;
+        padding: 1rem;
+    }
 }
