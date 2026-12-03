@@ -305,3 +305,35 @@ footer{
         }
     }
 }
+
+
+.cart-container {
+    padding: 2rem 1rem;
+    text-align: center;
+    overflow-x: auto;   /* en celular, la tabla se puede deslizar de costado */
+}
+
+.cart-table {
+    margin: 1.5rem auto;
+    border-collapse: collapse;
+    width: min(100%, 800px);
+    background-color: beige;
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--color-primary);
+}
+
+.cart-table button {
+    cursor: pointer;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.5rem;
+}
+
+.cart-total {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}

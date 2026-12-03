@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sendero</title>
     <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/script.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +15,7 @@
 </head>
 
 <body>
-
+    
     <header>
         
         <a href="./index.html">
@@ -28,6 +29,7 @@
                 <li><a href="./pages/que-es-sendero.html">Qué es Sendero</a></li>
                 <li><a href="#review">Reseñas</a></li>
                 <li><a href="#contact">Contacto</a></li>
+                <li><a href="./pages/carrito.html" aria-label="Ver carrito">🛒 <span id="contador-carrito">0</span></a></li>
             </ul>
         </nav>
 
@@ -43,112 +45,15 @@
         </section>
     </main>    
     
-    <div class="container-product">
+    <div id="product" class="container-product">
 
         <h2>Planners eternos</h2>
         <h3 class="description">
             Elegí cuánta estructura querés: desde el día planificado hora por hora hasta la hoja en blanco.
         </h3>
-        <section id="product" class="product-container">
+
+        <section id="product-list" class="product-container">
             
-
-            <article class="product-card">
-
-                <img src="./assets/img/producto-planificador-diario.jpg" alt="Planificador Diario Sendero" loading="lazy" class="product-img"> 
-
-                <div class="product-content">
-                    
-                    <span class="product-category">Planificadores</span>
-                    
-                    <h4 class="product-title">Planificador Diario Sendero — 120 días</h4>
-                    
-                    <p class="product-description">120 días para ordenar hábitos, agradecimientos, prioridades, bloques de tiempo, tareas, ideas y reflexiones nocturnas.</p>
-                    
-                    <p class="product-price">
-                        <span>$</span>
-                        <span>22.000</span>
-                    </p>
-
-                    <button type="button" class="product-button">Agregar al carrito</button>
-
-
-                </div>
-
-            </article>
-
-            <article class="product-card">
-
-                <img src="./assets/img/producto-semanal-productivo.jpg" alt="Planificador semanal Sendero" loading="lazy" class="product-img"> 
-
-                <div class="product-content">
-                    
-                    <span class="product-category">Planificadores</span>
-                    
-                    <h4 class="product-title">Planificador Semanal Sendero — 52 semanas</h4>
-                    
-                    <p class="product-description">Una semana completa en una sola vista para organizar objetivos, prioridades, hábitos, tareas y recordatorios.</p>
-                    
-                    <p class="product-price">
-                        <span>$</span>
-                        <span>22.000</span>
-                    </p>
-
-                    <button type="button" class="product-button">Agregar al carrito</button>
-
-                </div>
-
-            </article>
-
-
-            <article class="product-card">
-
-                <img src="./assets/img/producto-journal-diario.jpg" alt="Journal Diario Sendero" loading="lazy" class="product-img"> 
-
-                <div class="product-content">
-                    
-                    <span class="product-category">Journals</span>
-                    
-                    <h4 class="product-title">Journal Diario Sendero — 90 días</h4>
-                    
-                    <p class="product-description">90 días de organización intercalados con 90 páginas libres para escribir, dibujar, crear, registrar o simplemente dejar espacio. Estructura cuando la necesitás, libertad cuando la querés.</p>
-                    
-                    <p class="product-price">
-                        <span>$</span>
-                        <span>20.000</span>
-                    </p>
-
-                    <button type="button" class="product-button">Agregar al carrito</button>
-
-
-                </div>
-
-            </article>
-
-            <article class="product-card">
-
-                <img src="./assets/img/producto-cuaderno-libre.jpg" alt="Journal Libre liso" loading="lazy" class="product-img"> 
-
-                <div class="product-content">
-                    
-                    <span class="product-category">Cuadernos</span>
-                    
-                    <h4 class="product-title">Journal Libre Sendero — 180 páginas</h4>
-                    
-                    <p class="product-description">Un espacio completamente abierto para escribir, dibujar, bocetar, pensar, pegar, registrar o explorar sin una estructura predefinida.</p>
-                    
-                    <p class="product-price">
-                        <span>$</span>
-                        <span>18.000</span>
-                    </p>
-
-                    <button type="button" class="product-button">Agregar al carrito</button>
-
-
-                </div>
-
-            </article>
-            
-        
         </section>
         
     </div>
