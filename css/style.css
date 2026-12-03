@@ -365,3 +365,11 @@ footer{
     color: white;
     text-decoration: none;
 }
+
+
+.que-es-sendero .cierre {
+    font-family: var(--font-titles);
+    font-size: 1.75rem;
+    text-align: center;
+    margin-top: 2rem;
+}
