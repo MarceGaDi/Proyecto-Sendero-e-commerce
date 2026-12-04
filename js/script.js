@@ -40,17 +40,22 @@ function agregarAlCarrito(id) {
 // ===== PÁGINA DE PRODUCTOS =====
 const listaProductos = document.getElementById('product-list');
 
+
 if (listaProductos) {
-  fetch('./productos.json')
-    .then(respuesta => {              
+  fetch('https://6b13433dfcefbeb981f3cde1.mockapi.io/api/v1/productos')
+    .then(respuesta => {
       if (!respuesta.ok) {
         throw new Error(`Error HTTP: ${respuesta.status}`);
       }
       return respuesta.json();
     })
     .then(productos => {
-      catalogo = productos;
-      mostrarProductos(productos);
+      catalogo = productos.map(producto => ({
+        ...producto,
+        id: Number(producto.id)
+      }));
+
+      mostrarProductos(catalogo);
     })
     .catch(error => {
       console.error('No se pudieron cargar los productos:', error);
@@ -58,8 +63,8 @@ if (listaProductos) {
     });
 
   listaProductos.addEventListener('click', evento => {
-    if (evento.target.className === 'product-button') {       
-      const id = Number(evento.target.getAttribute('data-id')); 
+    if (evento.target.classList.contains('product-button')) {
+      const id = Number(evento.target.getAttribute('data-id'));
       agregarAlCarrito(id);
     }
   });
@@ -185,7 +190,7 @@ function finalizarCompra() {
   const confirmado = confirm(`¿Confirmás la compra de ${unidades} producto(s) por $${total}?`);
   if (!confirmado) return;
 
-  localStorage.removeItem('carrito');
+  guardarCarrito([]);
   mostrarCarrito();
   contenedorCarrito.innerHTML = '<p>¡Gracias por tu compra! Te vamos a contactar para coordinar el envío.</p>';
 }

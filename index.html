@@ -10,7 +10,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Satisfy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
 </head>
@@ -18,40 +18,57 @@
 <body>
     
     <header>
-        
-        <a href="./index.html">
-            <img src="./assets/img/logo-sendero.jpg" alt="Logo Sendero" class="Logo">
+        <a href="./index.html" class="logo-texto">
+            SENDERO
         </a>
 
         <nav class="menu">
             <ul class="menu-principal">
-                <li><a href="./">Inicio</a></li>
+                <li><a href="./pages/que-es-sendero.html">Qué es</a></li>
                 <li><a href="#product">Productos</a></li>
-                <li><a href="./pages/que-es-sendero.html">Qué es Sendero</a></li>
                 <li><a href="#review">Reseñas</a></li>
                 <li><a href="#contact">Contacto</a></li>
-                <li><a href="./pages/carrito.html">🛒 <span id="contador-carrito">0</span></a></li>
+                <li>
+                    <a href="./pages/carrito.html">
+                        Carrito (<span id="contador-carrito">0</span>)
+                    </a>
+                </li>
             </ul>
         </nav>
-
     </header>
 
     <main>
         <section class="container-main">
+
             <div class="description">
-                <h1>Tu camino, un día a la vez.</h1>
-                <p>Un espacio para organizar tus días, registrar lo que vivís y darle lugar a tus ideas.</p>
-                <p>Cuadernos, planificadores y journals hechos a mano para acompañarte en tu propio camino.</p>
+                <p class="hero-etiqueta">PAPEL · PAUSA · PROPÓSITO</p>
+
+                <h1>Un espacio para encontrar tu propio camino</h1>
+
+                <p>
+                    Cuadernos y herramientas digitales para
+                    organizarte, crear y volver a lo importante.
+                </p>
+
+                <a href="./pages/que-es-sendero.html" class="hero-boton">
+                    Conocer Sendero
+                </a>
             </div>
+
+            <div class="hero-imagen">
+                <img src="./assets/img/fondo-container-main.png"
+                    alt="Cuadernos y planificadores Sendero">
+            </div>
+
         </section>
        
     
         <div id="product" class="container-product">
 
             <h2>Planners eternos</h2>
-            <h3 class="description">
+            <p class="description">
                 Elegí cuánta estructura querés: desde el día planificado hora por hora hasta la hoja en blanco.
-            </h3>
+            </p>
 
             <section id="product-list" class="product-container">
                 
