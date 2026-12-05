@@ -10,37 +10,38 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Satisfy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
 </head>
 
 <body>
-    <header>
-        <a href="../index.html" class="logo-texto">
-            SENDERO
-        </a>
+        <header>
+            <a href="../index.html" class="logo-texto">
+                SENDERO
+            </a>
 
-        <nav class="menu">
-            <ul class="menu-principal">
-                <li><a href="../pages/que-es-sendero.html">Qué es</a></li>
-                <li><a href="../index.html#products">Productos</a></li>
-                <li><a href="../index.html#review">Reseñas</a></li>
-                <li><a href="../index.html#contact">Contacto</a></li>
-                <li>
-                    <a href="carrito.html">
-                        Carrito (<span id="contador-carrito">0</span>)
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </header>
+            <nav class="menu">
+                <ul class="menu-principal">
+                    <li><a href="que-es-sendero.html">Qué es</a></li>
+                    <li><a href="../index.html#product">Productos</a></li>
+                    <li><a href="../index.html#review">Reseñas</a></li>
+                    <li><a href="../index.html#contact">Contacto</a></li>
+                    <li>
+                        <a href="carrito.html">
+                            Carrito (<span id="contador-carrito">0</span>)
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
 
     <main class="cart-container">
         <h1>Tu carrito</h1>
         <div id="cart-items"></div>
         <p id="cart-total" class="cart-total"></p>
         <button type="button" id="checkout-button" class="product-button" hidden>Finalizar compra</button>
+        <a href="../index.html#product" class="seguir-comprando">Ver productos</a>
     </main>
 
 

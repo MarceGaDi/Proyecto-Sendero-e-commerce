@@ -112,7 +112,7 @@ function mostrarCarrito() {
   const totalTexto = document.getElementById('cart-total');
 
   if (carrito.length === 0) {
-    contenedorCarrito.innerHTML = '<p>Tu carrito está vacío. <a href="../index.html#product">Ver productos</a></p>';
+    contenedorCarrito.innerHTML = '<p>Tu carrito está vacío.</p>';
     totalTexto.textContent = '';
     botonComprar.hidden = true;
     return;

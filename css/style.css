@@ -23,6 +23,16 @@ html {
     scroll-padding-top: 90px;
 }
 
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
 h1, h2 {
     font-family: var(--font-titles);
     font-weight: 600;
@@ -80,12 +90,6 @@ header {
     letter-spacing: 0.2rem;
     color: var(--color-text);
     text-decoration: none;
-}
-
-header .Logo {
-    width: 125px;
-    height: auto;
-    display: block;
 }
 
 .menu-principal {
@@ -399,11 +403,16 @@ footer {
     margin-bottom: 1rem;
 }
 
+.seguir-comprando {
+    display: block;
+    margin-top: 1rem;
+    color: var(--color-accent);
+}
+
 /* ===== GRACIAS ===== */
 .thanks-container {
     padding: 4rem 1rem;
     text-align: center;
-    min-height: 60vh;
 }
 
 .thanks-container p {
